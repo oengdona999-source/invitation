@@ -10,7 +10,7 @@
   document.querySelector('#generator').addEventListener('submit', async event => {
     event.preventDefault();
     let url;
-    try { url = new URL(base.value.trim()); if(url.protocol!=='https:' || (url.hostname==='oengdona999-source.github.io' && /^\/invitation(?:\/?|\/index\.html)$/.test(url.pathname))) throw new Error(); }
+    try { url = new URL(base.value.trim()); if(url.protocol!=='https:') throw new Error(); }
     catch { status.textContent = 'សូមបញ្ចូលតំណគេហទំព័រ HTTPS ដែលបានបង្ហោះ។'; return; }
     const names = [...new Set(document.querySelector('#guests').value.split(/\r?\n/).map(name => name.trim()).filter(Boolean))];
     if(!names.length || names.length>100 || names.some(name => name.length > 200)){status.textContent = 'សូមបញ្ចូលឈ្មោះពី ១ ដល់ ១០០ នាក់ មួយឈ្មោះក្នុងមួយបន្ទាត់ (អតិបរមា ២០០ តួអក្សរ)។';return;}
