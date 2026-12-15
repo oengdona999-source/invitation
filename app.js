@@ -1,5 +1,5 @@
 const cdn='https://cmssambot.b-cdn.net/05/2026/video/';
-const videos=['assets/videos/01-cover.mp4?v=gold-cover-20261018','assets/videos/02-opening-new.mp4?v=new-site-20261024','assets/videos/03-background.mp4?v=v3-compressed-20261007'];
+const videos=['assets/videos/01-cover.mp4?v=gold-cover-20261018','assets/videos/02-opening-mobile.mp4?v=mobile-compatible-20261215','assets/videos/03-background.mp4?v=v3-compressed-20261007'];
 const background=document.querySelector('#background');background.src=videos[0];
 const thirdVideo=document.createElement('video');
 thirdVideo.src=videos[2];thirdVideo.muted=true;thirdVideo.loop=true;thirdVideo.playsInline=true;thirdVideo.preload='auto';
@@ -54,5 +54,6 @@ function showSwipeReminder(){
 }
 window.addEventListener('scroll',()=>{if(swipeReminderActive&&window.scrollY>0)hideSwipeReminder();},{passive:true});
 document.querySelector('#close').addEventListener('click',hideSwipeReminder);
+
 
 
